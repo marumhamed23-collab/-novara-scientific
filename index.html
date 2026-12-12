@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -523,6 +523,7 @@
     }
 
     let currentExpr = '';
+    let justCalculated = false;
     let historyData = JSON.parse(localStorage.getItem('novara_history') || '[]');
 
     const exprEl = document.getElementById('expr');
@@ -530,53 +531,75 @@
 
     function updateDisplay() {
       exprEl.textContent = currentExpr;
+      if (!justCalculated) {
+        resultEl.textContent = currentExpr || '0';
+      }
     }
 
     function append(val) {
+      if (justCalculated) {
+        if (/^[0-9.(]$/.test(val) || val === 'pi' || val === 'e') {
+          currentExpr = '';
+        }
+        justCalculated = false;
+      }
       currentExpr += val;
       updateDisplay();
     }
 
     function addFunc(fn) {
+      if (justCalculated) {
+        currentExpr = '';
+        justCalculated = false;
+      }
       currentExpr += fn;
       updateDisplay();
     }
 
     function clearAll() {
       currentExpr = '';
+      justCalculated = false;
       resultEl.textContent = '0';
       updateDisplay();
     }
 
     function backspace() {
+      if (justCalculated) {
+        clearAll();
+        return;
+      }
       currentExpr = currentExpr.slice(0, -1);
       updateDisplay();
     }
 
     function toggleSign() {
-      if (!currentExpr) return;
-      if (currentExpr.startsWith('-(') && currentExpr.endsWith(')')) {
-        currentExpr = currentExpr.slice(2, -1);
+      const target = currentExpr || (resultEl.textContent !== '0' ? resultEl.textContent : '');
+      if (!target) return;
+      if (target.startsWith('-(') && target.endsWith(')')) {
+        currentExpr = target.slice(2, -1);
       } else {
-        currentExpr = '-(' + currentExpr + ')';
+        currentExpr = '-(' + target + ')';
       }
+      justCalculated = false;
       updateDisplay();
     }
 
     function applyQuick(type) {
-      const base = currentExpr || resultEl.textContent || '0';
+      const base = currentExpr || (resultEl.textContent !== '0' ? resultEl.textContent : '0');
       if (type === 'sq') currentExpr = `(${base})^2`;
       if (type === 'inv') currentExpr = `1/(${base})`;
       if (type === 'fact') {
         const n = parseInt(base, 10);
         if (isNaN(n) || n < 0 || n > 170) {
           resultEl.textContent = currentLang === 'ar' ? 'خطأ في الصيغة' : 'Syntax Error';
+          justCalculated = true;
           return;
         }
         let f = 1;
         for (let i = 2; i <= n; i++) f *= i;
         currentExpr = String(f);
       }
+      justCalculated = false;
       updateDisplay();
       calculate();
     }
@@ -606,12 +629,14 @@
         let ans = Function('"use strict";return (' + prepared + ')')();
         ans = Number.isInteger(ans) ? ans : parseFloat(ans.toFixed(8));
         resultEl.textContent = ans;
+        justCalculated = true;
 
         historyData.unshift({ expr: currentExpr, ans: ans, note: '' });
         if (historyData.length > 30) historyData.pop();
         localStorage.setItem('novara_history', JSON.stringify(historyData));
       } catch (err) {
         resultEl.textContent = currentLang === 'ar' ? 'خطأ في الصيغة' : 'Syntax Error';
+        justCalculated = true;
       }
     }
 
@@ -647,6 +672,7 @@
 
     function useHistory(idx) {
       currentExpr = String(historyData[idx].ans);
+      justCalculated = false;
       updateDisplay();
       closeModal('historyModal');
     }
@@ -692,4 +718,4 @@
     }
   </script>
 </body>
-</html>
+  </html>
