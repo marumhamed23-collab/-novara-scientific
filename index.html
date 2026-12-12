@@ -96,6 +96,7 @@
       outline: none;
       -webkit-tap-highlight-color: transparent;
     }
+
     body {
       background: var(--bg);
       color: var(--text-main);
@@ -103,19 +104,25 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       transition: background 0.25s, color 0.25s;
     }
-    .app { width: 100%; max-width: 440px; }
+
+    .app {
+      width: 100%;
+      max-width: 450px;
+    }
+
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 4px 2px 12px;
+      margin: 2px 2px 10px;
       gap: 6px;
     }
+
     .logo {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       letter-spacing: 2px;
       background: var(--logo-grad);
@@ -123,34 +130,56 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .sub { font-size: 9px; color: var(--text-sub); margin-top: 2px; }
-    .top-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .sub {
+      font-size: 9px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .top-tools {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .tool-btn {
       background: var(--op-bg);
       border: 1px solid var(--calc-border);
       color: var(--op-text);
-      padding: 6px 8px;
+      padding: 5px 7px;
       border-radius: 10px;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
     }
-    .tool-btn:active { transform: scale(0.95); }
+
+    .tool-btn.active-mode {
+      background: var(--eq-grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.95);
+    }
 
     .calculator {
       background: var(--calc-bg);
       border: 1px solid var(--calc-border);
       border-radius: 22px;
-      padding: 12px;
+      padding: 11px;
       box-shadow: 0 18px 45px rgba(24, 34, 56, 0.12);
       transition: background 0.25s;
     }
+
     .display {
       background: var(--disp-bg);
       border: 1px solid var(--disp-border);
       border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
       text-align: left;
       direction: ltr;
       min-height: 82px;
@@ -158,17 +187,64 @@
       flex-direction: column;
       justify-content: space-between;
     }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
     .expr {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-sub);
-      min-height: 18px;
+      min-height: 17px;
       word-break: break-all;
     }
+
     .result {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: bold;
       color: var(--text-main);
       word-break: break-all;
+    }
+
+    .sci-panel {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      direction: ltr;
+      margin-bottom: 8px;
+    }
+
+    .sci-panel.hidden {
+      display: none;
+    }
+
+    button.sci-key {
+      background: var(--sci-bg);
+      border: 1px solid var(--calc-border);
+      color: var(--sci-text);
+      padding: 8px 2px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    button.sci-key:active {
+      transform: scale(0.94);
+      opacity: 0.85;
+    }
+
+    button.sci-key.is-on {
+      background: var(--eq-grad);
+      color: #fff;
+      border-color: transparent;
     }
 
     .grid {
@@ -177,6 +253,7 @@
       gap: 7px;
       direction: ltr;
     }
+
     button.key {
       background: var(--key-bg);
       border: 1px solid var(--key-border);
@@ -188,11 +265,30 @@
       cursor: pointer;
       transition: 0.1s;
     }
-    button.key:active { transform: scale(0.95); opacity: 0.85; }
-    button.sci { background: var(--sci-bg); color: var(--sci-text); font-size: 13px; }
-    button.op { background: var(--op-bg); color: var(--op-text); }
-    button.danger { background: #ffe5ec; border-color: #ffbfd0; color: #c9184a; }
-    button.eq {
+
+    button.key:active {
+      transform: scale(0.95);
+      opacity: 0.85;
+    }
+
+    button.key.sci {
+      background: var(--sci-bg);
+      color: var(--sci-text);
+      font-size: 13px;
+    }
+
+    button.key.op {
+      background: var(--op-bg);
+      color: var(--op-text);
+    }
+
+    button.key.danger {
+      background: #ffe5ec;
+      border-color: #ffbfd0;
+      color: #c9184a;
+    }
+
+    button.key.eq {
       background: var(--eq-grad);
       border: none;
       color: #fff;
@@ -209,7 +305,11 @@
       padding: 14px;
       z-index: 100;
     }
-    .modal.active { display: flex; }
+
+    .modal.active {
+      display: flex;
+    }
+
     .modal-box {
       background: var(--calc-bg);
       color: var(--text-main);
@@ -221,6 +321,7 @@
       overflow-y: auto;
       padding: 15px;
     }
+
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -229,6 +330,7 @@
       border-bottom: 1px solid var(--calc-border);
       padding-bottom: 8px;
     }
+
     .close-btn {
       background: #ffe5ec;
       color: #c9184a;
@@ -237,6 +339,7 @@
       border-radius: 8px;
       cursor: pointer;
     }
+
     .cat-title {
       color: var(--accent);
       font-size: 13px;
@@ -245,6 +348,7 @@
       border-right: 3px solid var(--accent);
       padding-right: 7px;
     }
+
     .item-card {
       background: var(--disp-bg);
       border: 1px solid var(--disp-border);
@@ -256,8 +360,19 @@
       align-items: center;
       gap: 8px;
     }
-    .item-info { font-size: 12px; line-height: 1.5; }
-    .item-val { color: var(--sci-text); font-size: 11px; direction: ltr; display: inline-block; }
+
+    .item-info {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .item-val {
+      color: var(--sci-text);
+      font-size: 11px;
+      direction: ltr;
+      display: inline-block;
+    }
+
     .item-card button {
       background: var(--op-bg);
       color: var(--op-text);
@@ -268,6 +383,7 @@
       white-space: nowrap;
       cursor: pointer;
     }
+
     .hist-card {
       background: var(--disp-bg);
       border: 1px solid var(--disp-border);
@@ -275,6 +391,7 @@
       padding: 10px;
       margin-bottom: 8px;
     }
+
     .hist-card button {
       background: var(--op-bg);
       color: var(--op-text);
@@ -285,12 +402,14 @@
       margin-top: 6px;
       cursor: pointer;
     }
+
     .solver-inputs {
       display: flex;
       gap: 8px;
       margin: 10px 0;
       direction: ltr;
     }
+
     .solver-inputs input {
       width: 100%;
       padding: 8px;
@@ -300,6 +419,7 @@
       color: var(--text-main);
       text-align: center;
     }
+
     .steps-out {
       background: var(--disp-bg);
       padding: 10px;
@@ -319,6 +439,7 @@
         <div class="sub" id="subTitle">SCIENTIFIC PRO</div>
       </div>
       <div class="top-tools">
+        <button class="tool-btn active-mode" id="sciToggleBtn" onclick="toggleSciPanel()">SCI</button>
         <button class="tool-btn" id="angleToggleBtn" onclick="toggleAngleMode()">DEG</button>
         <button class="tool-btn" id="langToggleBtn" onclick="toggleLang()">EN</button>
         <button class="tool-btn" id="themeBtn" onclick="cycleTheme()">🎨 الثيم</button>
@@ -330,10 +451,58 @@
 
     <div class="calculator">
       <div class="display">
+        <div class="status-row">
+          <span id="modeBadge">DEG</span>
+          <span id="memBadge"></span>
+        </div>
         <div class="expr" id="expr"></div>
         <div class="result" id="result">0</div>
       </div>
 
+      <!-- لوحة الأزرار العلمية الكاملة -->
+      <div class="sci-panel" id="sciPanel">
+        <!-- الصف 1 -->
+        <button class="sci-key" onclick="append('(')">(</button>
+        <button class="sci-key" onclick="append(')')">)</button>
+        <button class="sci-key" onclick="memClear()">mc</button>
+        <button class="sci-key" onclick="memAdd()">m+</button>
+        <button class="sci-key" onclick="memSub()">m-</button>
+        <button class="sci-key" onclick="memRecall()">mr</button>
+
+        <!-- الصف 2 -->
+        <button class="sci-key" id="secondBtn" onclick="toggleSecond()">2nd</button>
+        <button class="sci-key" onclick="applyQuick('sq')">x²</button>
+        <button class="sci-key" onclick="applyQuick('cube')">x³</button>
+        <button class="sci-key" onclick="append('^')">xʸ</button>
+        <button class="sci-key" onclick="addFunc('exp(')">eˣ</button>
+        <button class="sci-key" onclick="addFunc('pow10(')">10ˣ</button>
+
+        <!-- الصف 3 -->
+        <button class="sci-key" onclick="applyQuick('inv')">1/x</button>
+        <button class="sci-key" onclick="addFunc('sqrt(')">²√x</button>
+        <button class="sci-key" onclick="addFunc('cbrt(')">³√x</button>
+        <button class="sci-key" onclick="append('yroot')">ʸ√x</button>
+        <button class="sci-key" onclick="addFunc('ln(')">ln</button>
+        <button class="sci-key" onclick="addFunc('log(')">log₁₀</button>
+
+        <!-- الصف 4 -->
+        <button class="sci-key" onclick="applyQuick('fact')">x!</button>
+        <button class="sci-key" id="btnSin" onclick="trigFunc('sin')">sin</button>
+        <button class="sci-key" id="btnCos" onclick="trigFunc('cos')">cos</button>
+        <button class="sci-key" id="btnTan" onclick="trigFunc('tan')">tan</button>
+        <button class="sci-key" onclick="append('e')">e</button>
+        <button class="sci-key" onclick="append('e')">EE</button>
+
+        <!-- الصف 5 -->
+        <button class="sci-key" onclick="insertRand()">Rand</button>
+        <button class="sci-key" id="btnSinh" onclick="hypFunc('sinh')">sinh</button>
+        <button class="sci-key" id="btnCosh" onclick="hypFunc('cosh')">cosh</button>
+        <button class="sci-key" id="btnTanh" onclick="hypFunc('tanh')">tanh</button>
+        <button class="sci-key" onclick="append('pi')">π</button>
+        <button class="sci-key" id="radBtn" onclick="toggleAngleMode()">Rad</button>
+      </div>
+
+      <!-- لوحة الأزرار الأساسية -->
       <div class="grid">
         <button class="key sci" onclick="addFunc('sin(')">sin</button>
         <button class="key sci" onclick="addFunc('cos(')">cos</button>
@@ -492,11 +661,39 @@
     if (themes[themeIndex]) document.body.classList.add(themes[themeIndex]);
 
     let isDeg = true;
+    let isSecond = false;
+    let sciVisible = true;
     let currentLang = 'ar';
+    let memoryVal = 0;
+
+    function updateBadges() {
+      document.getElementById('angleToggleBtn').textContent = isDeg ? 'DEG' : 'RAD';
+      document.getElementById('radBtn').textContent = isDeg ? 'Rad' : 'Deg';
+      document.getElementById('modeBadge').textContent = (isDeg ? 'DEG' : 'RAD') + (isSecond ? ' · 2nd' : '');
+      document.getElementById('memBadge').textContent = memoryVal !== 0 ? `M = ${memoryVal}` : '';
+    }
+
+    function toggleSciPanel() {
+      sciVisible = !sciVisible;
+      document.getElementById('sciPanel').classList.toggle('hidden', !sciVisible);
+      document.getElementById('sciToggleBtn').classList.toggle('active-mode', sciVisible);
+    }
+
+    function toggleSecond() {
+      isSecond = !isSecond;
+      document.getElementById('secondBtn').classList.toggle('is-on', isSecond);
+      document.getElementById('btnSin').textContent = isSecond ? 'sin⁻¹' : 'sin';
+      document.getElementById('btnCos').textContent = isSecond ? 'cos⁻¹' : 'cos';
+      document.getElementById('btnTan').textContent = isSecond ? 'tan⁻¹' : 'tan';
+      document.getElementById('btnSinh').textContent = isSecond ? 'sinh⁻¹' : 'sinh';
+      document.getElementById('btnCosh').textContent = isSecond ? 'cosh⁻¹' : 'cosh';
+      document.getElementById('btnTanh').textContent = isSecond ? 'tanh⁻¹' : 'tanh';
+      updateBadges();
+    }
 
     function toggleAngleMode() {
       isDeg = !isDeg;
-      document.getElementById('angleToggleBtn').textContent = isDeg ? 'DEG' : 'RAD';
+      updateBadges();
     }
 
     function toggleLang() {
@@ -543,6 +740,7 @@
           exprEl.textContent = currentExpr;
         }
       }
+      updateBadges();
     }
 
     function append(val) {
@@ -565,6 +763,46 @@
       }
       currentExpr += fn;
       updateDisplay();
+    }
+
+    function trigFunc(baseFn) {
+      addFunc((isSecond ? 'a' : '') + baseFn + '(');
+    }
+
+    function hypFunc(baseFn) {
+      addFunc((isSecond ? 'a' : '') + baseFn + '(');
+    }
+
+    function insertRand() {
+      const r = parseFloat(Math.random().toFixed(6));
+      append(String(r));
+    }
+
+    function getCurrentValue() {
+      if (currentExpr && /^[+-]?[0-9.]+$/.test(currentExpr)) {
+        return parseFloat(currentExpr);
+      }
+      const num = parseFloat(resultEl.textContent);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function memClear() {
+      memoryVal = 0;
+      updateBadges();
+    }
+
+    function memAdd() {
+      memoryVal += getCurrentValue();
+      updateBadges();
+    }
+
+    function memSub() {
+      memoryVal -= getCurrentValue();
+      updateBadges();
+    }
+
+    function memRecall() {
+      append(String(memoryVal));
     }
 
     function clearAll() {
@@ -598,19 +836,26 @@
       updateDisplay();
     }
 
+    function factorialCalc(n) {
+      if (!Number.isInteger(n) || n < 0 || n > 170) return NaN;
+      let f = 1;
+      for (let i = 2; i <= n; i++) f *= i;
+      return f;
+    }
+
     function applyQuick(type) {
       const base = currentExpr || (resultEl.textContent !== '0' ? resultEl.textContent : '0');
       if (type === 'sq') currentExpr = `(${base})^2`;
+      if (type === 'cube') currentExpr = `(${base})^3`;
       if (type === 'inv') currentExpr = `1/(${base})`;
       if (type === 'fact') {
         const n = parseInt(base, 10);
-        if (isNaN(n) || n < 0 || n > 170) {
+        const f = factorialCalc(n);
+        if (isNaN(f)) {
           resultEl.textContent = currentLang === 'ar' ? 'خطأ في الصيغة' : 'Syntax Error';
           justCalculated = true;
           return;
         }
-        let f = 1;
-        for (let i = 2; i <= n; i++) f *= i;
         currentExpr = String(f);
       }
       justCalculated = false;
@@ -621,15 +866,32 @@
     function calculate() {
       if (!currentExpr) return;
       try {
-        const angleFactor = isDeg ? '(Math.PI/180)*' : '';
-        let prepared = currentExpr
+        const toRad = isDeg ? '(Math.PI/180)*' : '';
+        const fromRad = isDeg ? '(180/Math.PI)*' : '';
+
+        // دعم الجذر النوني yroot مثل 27yroot3 => Math.pow(27, 1/3)
+        let prepared = currentExpr.replace(/([0-9.]+|\([^)]+\))yroot([0-9.]+|\([^)]+\))/g, 'Math.pow($1, 1/($2))');
+
+        prepared = prepared
           .replace(/\^/g, '**')
-          .replace(/sin\(/g, `Math.sin(${angleFactor}`)
-          .replace(/cos\(/g, `Math.cos(${angleFactor}`)
-          .replace(/tan\(/g, `Math.tan(${angleFactor}`)
+          .replace(/asin\(/g, `${fromRad}Math.asin(`)
+          .replace(/acos\(/g, `${fromRad}Math.acos(`)
+          .replace(/atan\(/g, `${fromRad}Math.atan(`)
+          .replace(/sin\(/g, `Math.sin(${toRad}`)
+          .replace(/cos\(/g, `Math.cos(${toRad}`)
+          .replace(/tan\(/g, `Math.tan(${toRad}`)
+          .replace(/asinh\(/g, 'Math.asinh(')
+          .replace(/acosh\(/g, 'Math.acosh(')
+          .replace(/atanh\(/g, 'Math.atanh(')
+          .replace(/sinh\(/g, 'Math.sinh(')
+          .replace(/cosh\(/g, 'Math.cosh(')
+          .replace(/tanh\(/g, 'Math.tanh(')
+          .replace(/exp\(/g, 'Math.exp(')
+          .replace(/pow10\(/g, '(10**(')
           .replace(/log\(/g, 'Math.log10(')
           .replace(/ln\(/g, 'Math.log(')
           .replace(/sqrt\(/g, 'Math.sqrt(')
+          .replace(/cbrt\(/g, 'Math.cbrt(')
           .replace(/pi/g, 'Math.PI')
           .replace(/\be\b/g, 'Math.E');
 
@@ -641,6 +903,9 @@
         }
 
         let ans = Function('"use strict";return (' + prepared + ')')();
+        if (typeof ans !== 'number' || isNaN(ans) || !isFinite(ans)) {
+          throw new Error('Math Error');
+        }
         ans = Number.isInteger(ans) ? ans : parseFloat(ans.toFixed(8));
         exprEl.textContent = currentExpr;
         resultEl.textContent = ans;
@@ -731,14 +996,15 @@
       }
       out.innerHTML = steps;
     }
+
+    updateBadges();
   </script>
   <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-</script>
-
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
