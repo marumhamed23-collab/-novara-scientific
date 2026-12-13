@@ -1,8 +1,13 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.marumhamed23_collab.twa",
-        "sha256_cert_fingerprints": ["28:E3:06:10:5B:A8:F2:B7:FA:04:B0:41:B5:E0:49:18:7A:97:05:DB:9B:DA:56:64:74:36:41:52:77:F3:95:23"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.marumhamed23_collab.twa",
+      "sha256_cert_fingerprints": [
+        "28:E3:06:10:5B:A8:F2:B7:FA:04:B0:41:B5:E0:49:18:7A:97:05:DB:9B:DA:56:64:74:36:41:52:77:F3:95:23",
+        "البصمة_التانية_لو_موجودة"
+      ]
+    }
+  }
+]
