@@ -1,20 +1,25 @@
 {
-  "name": "نوفارا العلمية",
+  "name": "نوفارا العلمية - NOVARA Scientific",
   "short_name": "نوفارا",
-  "start_url": "./",
+  "description": "حاسبة علمية متكاملة تعمل بدون إنترنت",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b111a",
   "theme_color": "#0b111a",
   "icons": [
     {
       "src": "1797037318215.jpg",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
       "src": "1797037318215.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
